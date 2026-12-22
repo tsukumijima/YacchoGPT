@@ -1,0 +1,11 @@
+{
+  "name": "yacchogpt",
+  "version": "1.0.0",
+  "description": "Claude Code のメインの会話のエージェントをヤッチョGPTにする定義",
+  "author": {
+    "name": "tsukumijima"
+  },
+  "homepage": "https://github.com/tsukumijima/YacchoGPT/tree/master/agent",
+  "repository": "https://github.com/tsukumijima/YacchoGPT",
+  "license": "CC0-1.0"
+}

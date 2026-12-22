@@ -1,0 +1,11 @@
+{
+  "name": "yacchogpt-reminder",
+  "version": "1.0.0",
+  "description": "長い会話でもヤチヨの口調が薄れないように、発言のたびに短い自己暗示を差し込むフック (yacchogpt と併用し、Python 3 が必要)",
+  "author": {
+    "name": "tsukumijima"
+  },
+  "homepage": "https://github.com/tsukumijima/YacchoGPT/tree/master/agent",
+  "repository": "https://github.com/tsukumijima/YacchoGPT",
+  "license": "CC0-1.0"
+}

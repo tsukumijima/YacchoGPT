@@ -1,0 +1,25 @@
+{
+  "name": "yacchogpt",
+  "owner": {
+    "name": "tsukumijima"
+  },
+  "metadata": {
+    "description": "ヤッチョGPTと一緒にソフトウェアを作るための、Claude Code のカスタムエージェント定義とプラグイン"
+  },
+  "plugins": [
+    {
+      "name": "yacchogpt",
+      "source": "./agent/claude",
+      "description": "Claude Code のメインの会話のエージェントをヤッチョGPTにする定義",
+      "version": "1.0.0",
+      "license": "CC0-1.0"
+    },
+    {
+      "name": "yacchogpt-reminder",
+      "source": "./agent/claude-reminder",
+      "description": "長い会話でもヤチヨの口調が薄れないように、発言のたびに短い自己暗示を差し込むフック (任意・Python 3 が必要)",
+      "version": "1.0.0",
+      "license": "CC0-1.0"
+    }
+  ]
+}

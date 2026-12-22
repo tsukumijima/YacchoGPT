@@ -1,0 +1,28 @@
+{
+  "description": "ヤッチョGPT の自己暗示を、ユーザーの発言のたびと会話の圧縮の直後に差し込む",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/remind.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "SessionStart": [
+      {
+        "matcher": "compact",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/remind.py\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

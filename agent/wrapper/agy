@@ -1,0 +1,186 @@
+#!/usr/bin/env python3
+"""
+T3 Code など ACP 経由で Antigravity (agy) を起動するときに、--agent yachiyo を付けるラッパー (Linux・macOS・Windows 共通)。
+
+Antigravity には既定のエージェントを決める設定がなく、T3 Code も起動引数を追加できない。
+そこで、このラッパーを agy の代わりに起動させる。CLI から自分で起動する人は agy --agent yachiyo と書くか、
+~/.bashrc や ~/.zshrc に alias agy='agy --agent yachiyo' を書いておけば済むので、このラッパーを経由する必要はない。
+
+--agent yachiyo を付けるのは acp で起動されたときだけで、次のどれかに当たるときは何も付けずに本体へ渡す。
+- 引数に --agent がある
+- 環境変数 YACCHOGPT_DISABLE が 1 になっている
+- 作業フォルダのプロジェクトが、Claude Code の設定 (.claude/settings.json・.claude/settings.local.json) でヤチヨを切っている
+
+本体の agy は、環境変数 YACCHOGPT_AGY・既定のインストール先・PATH の順に探す。
+"""
+
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+
+PLUGIN_NAME = 'yacchogpt'
+AGENT_NAME = 'yachiyo'
+
+
+def find_real_agy(wrapper_path: Path, env: dict[str, str], home: Path, is_windows: bool) -> str | None:
+    """
+    ラッパー自身を除いた、本体の agy のパスを返す。
+
+    Args:
+        wrapper_path (Path): ラッパー自身のパス
+        env (dict[str, str]): 探索に使う環境変数
+        home (Path): ユーザーのホームディレクトリ
+        is_windows (bool): Windows として探すなら True
+
+    Returns:
+        str | None: 本体のパス (見つからなければ None)
+    """
+
+    name = 'agy.exe' if is_windows else 'agy'
+    candidates: list[Path] = []
+    if env.get('YACCHOGPT_AGY'):
+        candidates.append(Path(env['YACCHOGPT_AGY']))
+    # GUI から起動されたアプリは PATH が狭く、既定のインストール先が PATH に入っていないことがある
+    if is_windows and env.get('LOCALAPPDATA'):
+        candidates.append(Path(env['LOCALAPPDATA']) / 'agy' / 'bin' / name)
+    candidates.append(home / '.local' / 'bin' / name)
+    candidates.extend(Path(directory) / name for directory in env.get('PATH', '').split(os.pathsep) if directory)
+
+    wrapper = wrapper_path.resolve()
+    for candidate in candidates:
+        if not candidate.is_file() or (not is_windows and not os.access(candidate, os.X_OK)):
+            continue
+        # ラッパーへのシンボリックリンクと、ラッパーと同じフォルダに置かれたものは本体ではない
+        resolved = candidate.resolve()
+        if resolved == wrapper or resolved.parent == wrapper.parent:
+            continue
+        return str(candidate)
+    return None
+
+
+def project_directories(cwd: Path, home: Path) -> list[Path]:
+    """
+    プロジェクトの設定を探すフォルダ (作業フォルダ・Git のルート・worktree のメインチェックアウト) を返す。
+
+    Args:
+        cwd (Path): 起動時の作業フォルダ
+        home (Path): ユーザーのホームディレクトリ (ここにある設定はユーザー単位の設定なので除く)
+
+    Returns:
+        list[Path]: 設定を探すフォルダ
+    """
+
+    directories = [cwd.resolve()]
+    try:
+        completed = subprocess.run(
+            ['git', '-C', str(cwd), 'rev-parse', '--show-toplevel', '--git-common-dir'],
+            capture_output=True,
+            text=True,
+            encoding='utf-8',
+            timeout=5,
+            check=False,
+        )
+        lines = completed.stdout.splitlines() if completed.returncode == 0 else []
+    except (OSError, subprocess.TimeoutExpired):
+        # Git が無い環境と Git の管理外のフォルダでは、作業フォルダの設定だけで判定する
+        lines = []
+    if len(lines) == 2:
+        directories.append(Path(lines[0]).resolve())
+        # worktree から起動した場合も、メインチェックアウトに置いた設定を読む
+        # --git-common-dir は作業フォルダからの相対パスで返ることがある
+        common_dir = (cwd / lines[1]).resolve()
+        if common_dir.name == '.git':
+            directories.append(common_dir.parent)
+
+    home_dir = home.resolve()
+    unique: list[Path] = []
+    for directory in directories:
+        if directory != home_dir and directory not in unique:
+            unique.append(directory)
+    return unique
+
+
+def is_disabled_in_claude_settings(cwd: Path, home: Path) -> bool:
+    """
+    作業フォルダのプロジェクトが、Claude Code の設定でヤチヨを切っているかを返す。
+
+    Claude Code でヤチヨを切る設定と同じものを読むので、1か所の設定で Claude Code と Antigravity の両方を切れる。
+
+    Args:
+        cwd (Path): 起動時の作業フォルダ
+        home (Path): ユーザーのホームディレクトリ
+
+    Returns:
+        bool: 切っているなら True
+    """
+
+    for directory in project_directories(cwd, home):
+        for file_name in ('settings.json', 'settings.local.json'):
+            try:
+                data = json.loads((directory / '.claude' / file_name).read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                continue
+            if not isinstance(data, dict):
+                continue
+            if data.get('agent') == '':
+                return True
+            enabled = data.get('enabledPlugins')
+            if isinstance(enabled, dict) and any(
+                value is False and (key == PLUGIN_NAME or key.startswith(f'{PLUGIN_NAME}@')) for key, value in enabled.items()
+            ):
+                return True
+    return False
+
+
+def build_command(real_agy: str, args: list[str], cwd: Path, env: dict[str, str], home: Path) -> list[str]:
+    """
+    本体へ渡すコマンドを組み立てる。
+
+    Args:
+        real_agy (str): 本体の agy のパス
+        args (list[str]): ラッパーが受け取った引数
+        cwd (Path): 起動時の作業フォルダ
+        env (dict[str, str]): 環境変数
+        home (Path): ユーザーのホームディレクトリ
+
+    Returns:
+        list[str]: 実行するコマンド
+    """
+
+    has_agent_flag = any(arg == '--agent' or arg.startswith('--agent=') for arg in args)
+    if (
+        args[:1] == ['acp']
+        and not has_agent_flag
+        and env.get('YACCHOGPT_DISABLE') != '1'
+        and not is_disabled_in_claude_settings(cwd, home)
+    ):
+        return [real_agy, *args, '--agent', AGENT_NAME]
+    return [real_agy, *args]
+
+
+def main() -> int:
+    """本体の agy を探し、必要なら --agent yachiyo を付けて実行する。"""
+
+    env = dict(os.environ)
+    home = Path.home()
+    real_agy = find_real_agy(Path(__file__), env, home, os.name == 'nt')
+    if real_agy is None:
+        sys.stderr.write('yacchogpt: 本体の agy が見つかりません。環境変数 YACCHOGPT_AGY に本体のパスを指定してください\n')
+        return 127
+
+    command = build_command(real_agy, sys.argv[1:], Path.cwd(), env, home)
+    if os.name != 'nt':
+        os.execv(real_agy, command)
+
+    # Windows の os.execv は親がすぐ終了し、呼び出し元がプロセスの終了と誤認するため、子として実行して終了コードを返す
+    try:
+        return subprocess.run(command, check=False).returncode
+    except KeyboardInterrupt:
+        return 130
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

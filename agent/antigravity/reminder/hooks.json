@@ -1,0 +1,11 @@
+{
+  "yachiyo-reminder": {
+    "PreInvocation": [
+      {
+        "type": "command",
+        "command": "python3 remind.py",
+        "timeout": 10
+      }
+    ]
+  }
+}
