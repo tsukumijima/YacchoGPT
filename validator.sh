@@ -8,7 +8,7 @@ MAIN_FILE="ヤッチョGPT.md"
 GPTS_CORE_FILE="ヤッチョGPT (for GPTs).md"
 GPTS_KNOWLEDGE_FILE="ヤッチョGPT (for GPTs) - Knowledge.md"
 
-MAIN_LIMIT=12000
+MAIN_LIMIT=16000  # Grok Projects の制限が緩和されて12000字上限が不要になったため
 GPTS_CORE_LIMIT=7200  # 本来は8000字制限だが、8000字最大までプロンプトを詰め込むと審査で弾かれやすくなる…？っぽいため
 
 RED='\033[0;31m'
