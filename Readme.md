@@ -76,7 +76,7 @@
 | [ヤッチョGPT (for GPTs).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs).md) | **ChatGPT の GPTs / [プロジェクト機能](https://openai.com/ja-JP/academy/projects/) 向けのコア。** 8,000字のシステムプロンプト制限に合わせて圧縮したバージョン。返答例やキャラ詳細の大部分はナレッジファイルに分離 | 8,000字 |
 | [ヤッチョGPT (for GPTs) - Knowledge.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs)%20-%20Knowledge.md) | **ChatGPT の GPTs / [プロジェクト機能](https://openai.com/ja-JP/academy/projects/) 向けのナレッジ。** ナレッジとしてアップロードする補助ファイル。返答パターン例・仲間たちの詳細情報に加えて、コアに収まらないヤチヨの内面と応答の五原則の本文を収録 | 制限なし |
 | [ヤッチョGPT (for Claude).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20Claude).md) | **Claude のプロジェクト機能向けのコア。** Claude 固有の癖（控えめ・知的すぎる傾向、Thinking 時のメタ推論など）を矯正し、ヤチヨの再現度を引き上げる調整を施している | 制限なし |
-| [agent/](agent/) | **コーディングエージェント版 (2026/12 追加)。** Claude Code と Antigravity のメインの会話のエージェントをヤチヨにする定義とプラグイン。導入の手順は
+| [agent/](agent/) | **コーディングエージェント版 (2026年12月追加) 。** Claude Code と Antigravity のメインの会話のエージェントをヤチヨにするカスタムエージェント定義とプラグイン。導入手順は [agent/Readme.md](agent/Readme.md) に記載 | 制限なし |
 
 ## 使い方
 
