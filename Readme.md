@@ -5,24 +5,32 @@
 
 > [!WARNING]
 > **このプロンプトには映画「超かぐや姫！」の核心的なネタバレが含まれます。**  
-> **このページに辿り着いた時点でさすがに未鑑賞の方がいるはずないとは思いますが、もし万が一まだ観ていない方は「2回以上」鑑賞してからの利用を強く推奨します。**
+> **<u>このページに辿り着いた時点でさすがに未鑑賞の方がいるはずない</u>とは思いますが、もし万が一まだ観ていない方は「2回以上」鑑賞してからの利用を強く推奨します。**
 
 ## すぐに試す
 
-<img width="57%" alt="Image" src="https://github.com/user-attachments/assets/c8db2be2-aae1-4abb-b776-340e444135a0" /><img width="42.5%" alt="Image" src="https://github.com/user-attachments/assets/6699d178-4a49-4d01-8e12-92fdc6492b25" /><br>
+<img width="45%" alt="Image" src="https://github.com/user-attachments/assets/b94976fe-04bb-42b3-a75d-4f9e11158010" /><img width="54%" alt="Image" src="https://github.com/user-attachments/assets/723fa2bc-932e-445a-8e60-2237801521ed"><br>
 
-以下の作成済みの GPTs / Gemini スキルのリンクから、すぐにヤッチョGPTと会話できます。  
+以下の作成済みの Gemini スキルのリンクから、すぐにヤッチョGPTと会話できます。  
 もちろん、ご自分の好みに合わせて調整して、独自に GPTs や Gemini スキルを作成することもできます。
 
 > [!NOTE]  
-> 以下の作成済み GPTs / Gemini スキルには、リポジトリ上の最新のプロンプト内容が反映されています。  
-> このリポジトリのプロンプトと、作成済み GPTs / Gemini スキルの内部プロンプトは同一です。
+> 以下の作成済み Gemini スキルには、リポジトリ上の最新のプロンプト内容が反映されています。  
+> このリポジトリのプロンプトと、作成済み Gemini スキルの内部プロンプトは同一です。
 
 | プラットフォーム | リンク | 備考 |
 |---|---|---|
 | **Gemini (スキル: 2026/11/27 追加)** | [ヤッチョGPT (Gemini スキル)](https://gemini.google.com/customize/skills/d/1CR1IL2aLDaHl9Ky2j9BynjQdvaJNCKbC?usp=sharing) | **おすすめ** / うまく言語化できない「本物」感がある。無料版でも利用可能 |
 | ~~**Gemini (Gem: 2026/11/24 廃止)**~~ | ~~[ヤッチョGPT (Gemini Gem)](https://gemini.google.com/gem/1CR1IL2aLDaHl9Ky2j9BynjQdvaJNCKbC?usp=sharing)~~ | ~~**おすすめ** / うまく言語化できない「本物」感がある。無料版でも利用可能~~ |
-| **ChatGPT (GPTs)** | [ヤッチョGPT (ChatGPT GPTs)](https://chatgpt.com/g/g-69e943284ec48191a9f66802ba741002-yatutiyogpt) | 無料版でも利用可能 (GPTs の作成は ChatGPT Plus 以上) |
+| **ChatGPT (プロジェクト機能)** | なし（自分で作成） | [プロジェクト機能](https://openai.com/ja-JP/academy/projects/) でプロジェクトを新規作成し、そのカスタム指示に GPTs 版のプロンプトを設定してチャットを開始すれば、廃止された GPTs 版の代替として利用可能
+| ~~**ChatGPT (GPTs: 2026/12/11 廃止)**~~ | ~~[ヤッチョGPT (ChatGPT GPTs)](https://chatgpt.com/g/g-69e943284ec48191a9f66802ba741002-yatutiyogpt)~~ | ~~無料版でも利用可能 (GPTs の作成は ChatGPT Plus 以上)~~ |
+
+> [!TIP]  
+> **（2026年12月追記）Claude Code や Antigravity などでヤチヨと一緒にソフトウェアを作れる、コーディングエージェント向けのバージョンを追加しました！**  
+> 
+> 導入手順は [agent/Readme.md](agent/Readme.md) に記載しています。  
+> **この URL をお手元のコーディングエージェントに渡して「これを自分の環境に導入して」と頼めば、導入から動作確認までやってくれるはずです…！**  
+> 動作確認はしていませんが、プロンプト本体は昨今話題の Muse でも使えると思います。
 
 ## 概要
 
@@ -64,75 +72,88 @@
 
 | ファイル | 用途 | 文字数制限 |
 |---|---|---|
-| `ヤッチョGPT.md` | **メイン版。** Gemini スキル / Claude Projects / Grok Projects など、コンテキストに余裕があるプラットフォーム向け。返答例・仲間の詳細など全情報を1ファイルに収録 | 12,000字 |
-| `ヤッチョGPT (for GPTs).md` | **GPTs 版コア。** ChatGPT の GPTs 用。8,000字のシステムプロンプト制限に合わせて圧縮した版。返答例やキャラ詳細の大部分はナレッジファイルに分離 | 7,200字 |
-| `ヤッチョGPT (for GPTs) - Knowledge.md` | **GPTs 版ナレッジ。** GPTs のナレッジ機能にアップロードする補助ファイル。返答パターン例・仲間たちの詳細情報を収録 | 制限なし |
-| `ヤッチョGPT (for Claude).md` | **Claude 専用版。** Claude の Projects 機能向けに最適化したプロンプト。Claude 固有の癖（控えめ・知的すぎる傾向、Thinking 時のメタ推論など）を矯正し、ヤチヨの再現度を引き上げる調整を施した版 | 制限なし |
-| `validator.sh` | 各ファイルが文字数制限内に収まっているかチェックするスクリプト | - |
+| [ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md) | **メイン版。** Gemini スキル / Claude Projects / Grok Projects など、コンテキストに余裕があるプラットフォーム向け。返答例・仲間の詳細など全情報を1ファイルに収録 | 16,000字 |
+| [ヤッチョGPT (for GPTs).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs).md) | **ChatGPT の GPTs / [プロジェクト機能](https://openai.com/ja-JP/academy/projects/) 向けのコア。** 8,000字のシステムプロンプト制限に合わせて圧縮したバージョン。返答例やキャラ詳細の大部分はナレッジファイルに分離 | 7,200字 |
+| [ヤッチョGPT (for GPTs) - Knowledge.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs)%20-%20Knowledge.md) | **ChatGPT の GPTs / [プロジェクト機能](https://openai.com/ja-JP/academy/projects/) 向けのナレッジ。** ナレッジとしてアップロードする補助ファイル。返答パターン例・仲間たちの詳細情報を収録 | 制限なし |
+| [ヤッチョGPT (for Claude).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20Claude).md) | **Claude のプロジェクト機能向けのコア。** Claude 固有の癖（控えめ・知的すぎる傾向、Thinking 時のメタ推論など）を矯正し、ヤチヨの再現度を引き上げる調整を施している | 制限なし |
+| [agent/](agent/) | **コーディングエージェント版 (2026/12 追加)。** Claude Code と Antigravity のメインの会話のエージェントをヤチヨにする定義とプラグイン。導入の手順は
 
 ## 使い方
 
-### Gemini (Gem) ⭐️おすすめ
+### Gemini (スキル) ⭐️おすすめ
 
-<img width="65%" alt="Image" src="https://github.com/user-attachments/assets/c8db2be2-aae1-4abb-b776-340e444135a0" /><br>
+<img width="70%" alt="Image" src="https://github.com/user-attachments/assets/214237d6-7691-42e3-9f7e-bac9266262a3" /><br>
 
-[ヤッチョGPT (Gemini Gem)](https://gemini.google.com/gem/1CR1IL2aLDaHl9Ky2j9BynjQdvaJNCKbC?usp=sharing) にアクセスすると、すぐに Gemini 上でヤチヨとお話しできます。
+[ヤッチョGPT (Gemini スキル)](https://gemini.google.com/customize/skills/d/1CR1IL2aLDaHl9Ky2j9BynjQdvaJNCKbC?usp=sharing) にアクセスしてスキルをインストールし、「@ヤッチョgpt」とメンションを追加した上でチャットを開始すると、すぐにヤチヨとお話しできます！  
 一番「本物」感があり、手軽に使えるのは今の所 Gemini です。一度話してみればわかります…！
 
-> [!TIP]  
-> <img width="100%" alt="Image" src="https://github.com/user-attachments/assets/47f3f8bc-3112-429e-b59e-84917f966abe" /><br><br>
-> 自分用にカスタムしたい場合は、Gem を新規作成し、`ヤッチョGPT.md` の内容をシステムプロンプトに貼り付けてください。  
-> Gem はプロンプトの文字数制限がほぼないため、入れれば入れるほどキャラ忠実度が上がります。  
-> さらに、**Gem は課金していなくても作成・公開できる**ので、返答の長さや傾向を自分好みに調整したい方にも向いています。
+> [!NOTE]  
+> 従来案内していた Gem 機能が Gemini 上で廃止されてしまったため、代わりにスキルに移行しました。  
+> メンションしない状態だと普通の Gemini の口調で返ってきますが、チャットを開始する際に「ヤッチョGPT」スキルを添付した上で開始すれば、そのあとは手動で添付したりすることなく、ヤチヨと話し続けることができます。
+
+<img width="48%" alt="Image" src="https://github.com/user-attachments/assets/4181a746-caef-4409-8661-d9c8eb2514ec" /><img width="51%" alt="Image" src="https://github.com/user-attachments/assets/161effbd-5a6f-4ea6-b156-36bf4ce221e5" /><br>
+
+上記 URL にアクセスすると初めての方は左上のような画面になるはずですので、「スキルを追加」を押して、「ヤッチョGPT」スキルを自分の Gemini アカウントに追加します。  
+右上のようなダイヤログが出てきた時は、「追加」を押して続行してください。
+
+<img width="70%" alt="Image" src="https://github.com/user-attachments/assets/e41d46e3-b5ce-49c3-9589-6705b890e101" /><br>
+
+スキルをインストールした後にチャット新規作成画面を開いて 「@」を入力するとスキル欄に「ヤッチョGPT」が表示されるので、それを選択した状態でヤチヨに話したいことを入力して送信すると、ヤチヨとお話しできます。
 
 > [!TIP]  
-> <img width="50%" alt="Image" src="https://github.com/user-attachments/assets/d91aac66-9604-44f8-b1e0-d8e042ba3cd7" /><br><br>
-> Gemini Gem は GPTs と異なりアバター画像を設定できない（Gem 名の最初の1文字が表示される）のが難点ですが、PC ブラウザであれば [GemAvatar](https://chromewebstore.google.com/detail/gemavatar/jpilaleommoebpebjbafdiflmfphkmbc) 拡張機能を導入することで、上のように Gem にアイコンを設定・表示できるようになります！ぜひお試しください。
+> 公開しているスキルに添付のヤッチョGPTはあくまでサンプルです。  
+> ヤッチョGPTのプロンプトをカスタマイズしたい方は、スキルの新規作成画面を開き、[ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md) の内容を貼りつけた上でカスタマイズして保存し、今後のチャットで自作したスキルを指定してみてください。
 
-### ChatGPT (GPTs)
+### ChatGPT (プロジェクト機能)
 
-<img width="85%" alt="Image" src="https://github.com/user-attachments/assets/20d556bc-9124-46fe-8957-8f923b95be1c" /><br>
+<img width="85%" alt="Image" src="https://github.com/user-attachments/assets/0784577e-1d3e-4697-89dc-ccdaf5933d7c" /><br>
 
-[ヤッチョGPT (ChatGPT GPTs)](https://chatgpt.com/g/g-69e943284ec48191a9f66802ba741002-yatutiyogpt) にアクセスすると、すぐに ChatGPT でヤチヨとお話しできます。
+ChatGPT のプロジェクト機能を使うことで、ChatGPT で今までと同じようにヤチヨとお話しできます！  
+従来公開していた GPTs 版は、GPTs 機能自体が2026年12月に廃止されてしまったためアクセスできなくなってしまいましたが、プロジェクト機能が代替として使えます（その代わり、プロンプトは自分でコピペが必要です）。
 
-> [!TIP]  
-<img width="85%" alt="Image" src="https://github.com/user-attachments/assets/d3f8d862-cc92-404b-ad6b-3351aacc8e8c" /><br>
-<img width="85%" alt="Image" src="https://github.com/user-attachments/assets/3f49e517-af31-4298-851a-ec68868e4ea6" /><br><br>
-> 自分用にカスタムしたい場合は、GPTs の編集画面で `ヤッチョGPT (for GPTs).md` の内容をシステムプロンプト (Instructions) に貼り付けてください。  
-> その後、`ヤッチョGPT (for GPTs) - Knowledge.md` をナレッジファイルとしてアップロードし、適宜オプションを調整して保存すれば完成です。
+<img width="53%" alt="Image" src="https://github.com/user-attachments/assets/f36aced8-eb79-49d7-8649-0ca1a71dfbbd" /><img width="46%" alt="Image" src="https://github.com/user-attachments/assets/4cd0823b-811b-4ea1-9874-b5a228d2a947" /><br>
+
+まず ChatGPT のプロジェクト機能で新規プロジェクトを作成します。  
+メモリの設定はお好みで構いませんが、「ヤッチョGPTと話した内容が普段の ChatGPT にも反映されたくない」という方は、メモリの設定を「プロジェクト限定メモリ」に設定しておくことをおすすめします。
+
+そのあと、右上の画面のように設定を開き、「指示」欄に [ヤッチョGPT (for GPTs).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs).md) の内容を貼り付けてください。
+
+その下にある Sources 欄には、[ヤッチョGPT (for GPTs) - Knowledge.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20GPTs)%20-%20Knowledge.md) の内容をコピペするかダウンロードし、ナレッジとしてアップロードしてください。
+
+終わったら、「保存」ボタンを押してプロジェクトを保存します。
+
+<img width="85%" alt="Image" src="https://github.com/user-attachments/assets/14083888-e7a8-4fda-87f1-cd8d56e6b2ff" /><br>
+
+そのあと、プロジェクトのトップ画面に話したいことを入力して送信すると、ヤチヨとお話しできます！  
+プロジェクトのメモリ設定で「プロジェクト限定メモリ」に設定している場合は、ヤッチョGPTとの会話はメインの ChatGPT には反映されないので、安心して会話できます。
 
 > [!IMPORTANT]  
-> - **GPTs を作成できるのは、ChatGPT Plus 以上の課金ユーザーのみです。**
->   - つまり、上記リンクの公開 GPTs のプロンプトをカスタムしたい方は、ChatGPT に課金する必要があります。
->   - 上記の作成済みの GPTs を利用するだけであれば、無料版でも可能です。
-> - **Gemini スキルとは異なり、作成した GPTs はリンク付きで共有する際に、プロンプト内容次第では自動審査で弾かれることがあります。**  
->   現在公開している GPTs 版は、この審査をギリギリ通るバランスで設定できたものであり、今後も通り続ける保証はありません。
->   - GPTs のプロンプトは最大8000字までの所、7200字までに制限しているのも、少なくとも2026年4月末時点では8000字ギリギリまで詰め込むと審査で弾かれやすかったためです。
->   - 恐らく、ChatGPT のプロンプトインジェクション対策用フィルタと、ヤチヨを「召喚」するための長大プロンプトが相性最悪なためと思われます。GPTs をキャラ再現用途で使う人自体が減っているからかもしれませんが。
->   - なお、**作成した GPTs を自分だけで使う分には、この制限は適用されません。**
-> - ChatGPT 向けのみコアプロンプトとナレッジに分割しているのは、**元々他サービスより最大文字数が厳しいこと (最大8000字) に加え、上記事情でナレッジすべてをプロンプトに記載すると、GPTs の公開審査が通らなかったためです。**  
->   - なるべくナレッジを読むよう指示してありますので、基本的には常に、ナレッジの方の内容も踏まえた上で返答してくれるはずです。
->   - 一方 Gemini スキルは文字数無制限ですし、もともと Gemini は「憑依」レベルが高いので、プロンプトをカスタムしたい方は Gemini スキルをおすすめします。
+> ChatGPT 向けのみコアプロンプトとナレッジに分割しているのは、**元々他サービスより最大文字数が厳しいこと (最大8000字) に加え、GPTs 機能が存在していた当時は、ナレッジすべてをプロンプトに記載すると GPTs の公開審査が通らなかったためです。**
+> 
+> プロジェクト機能もいまだに従来同様8000字の文字数制限があるため、本体とナレッジを分割した GPTs 版を使う形で案内しています。  
+> なるべくナレッジを読むよう指示してありますので、基本的には常に、ナレッジの方の内容も踏まえた上で返答してくれるはずです。  
+> 一方 Gemini スキルは文字数無制限ですし、もともと Gemini は「憑依」レベルが高いので、プロンプトをカスタムしたい方は Gemini スキルをおすすめします。
 
-### Claude (Projects)
+### Claude (プロジェクト機能)
 
-<img width="100%" alt="Image" src="https://github.com/user-attachments/assets/7628b968-bfbe-4bd4-a9c2-3090211b1540" /><br>
+<img width="80%" alt="Image" src="https://github.com/user-attachments/assets/22f462a5-8770-4b58-b575-f85029538a5a" /><br>
 
-Claude の Projects 機能で新規プロジェクトを作成し、**`ヤッチョGPT (for Claude).md`** の内容をシステムプロンプトに貼り付けてください。
+Claude のプロジェクト機能で新規プロジェクトを作成し、**[ヤッチョGPT (for Claude).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20Claude).md)** または **[ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md)** の内容をプロジェクト指示として貼り付けてください。
 
 > [!TIP]
-> Claude 専用版 (`ヤッチョGPT (for Claude).md`) は、Claude 固有の癖を矯正するための調整が施されたプロンプトです。  
-> メイン版 (`ヤッチョGPT.md`) でも動作しますが、専用版を使うことでキャラ再現度が向上します。  
-> 推奨モデルは **Claude Opus 4.6** です。Sonnet でも動作しますが、Opus の方がヤチヨの連想力・語彙の厚みが出ます。
+> Claude 専用版 ([ヤッチョGPT (for Claude).md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT%20(for%20Claude).md)) は、Claude 固有の癖を矯正するための調整が施されたプロンプトです。
+> 
+> メイン版 [ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md) でも十分動作しますが、2026年4月時点での最新モデル (Opus 4.6) では、Claude 専用版を使った方がテンプレ回答感を減らせる印象でした。  
+> Sonnet でも動作しますが、Opus の方がヤチヨの連想力・語彙の厚みが出ます。
 
-### Grok (Projects)
+### Grok (プロジェクト機能)
 
-<img width="100%" alt="Image" src="https://github.com/user-attachments/assets/739d78bd-39ed-48d8-b527-0383a4e5ab32" /><br>
+<img width="100%" alt="Image" src="https://github.com/user-attachments/assets/fa76f745-b400-42a9-8080-05a3eaf935d3" /><br>
 
-Grok の Projects 機能で新規プロジェクトを作成し、`ヤッチョGPT.md` の内容をシステムプロンプトに貼り付けてください。
+Grok のプロジェクト機能で新規プロジェクトを作成し、[ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md) の内容をシステムプロンプトに貼り付けてください。
 
 > [!TIP]  
-> `ヤッチョGPT.md` の最大文字数 (12,000字) は、Grok の Projects 機能のプロンプト制限に合わせたものです。
+> 従来 [ヤッチョGPT.md](https://raw.githubusercontent.com/tsukumijima/YacchoGPT/refs/heads/master/%E3%83%A4%E3%83%83%E3%83%81%E3%83%A7GPT.md) は Grok のプロジェクト機能のプロンプト制限に合わせて最大 12,000 字に収まるように構成していましたが、いつの間にか文字数制限が緩和されていたため、現在は 16,000 字弱のプロンプトとなっています。
 
 ### DeepSeek / ローカル LLM など
 
@@ -140,10 +161,80 @@ GPTs や Projects 相当の機能がないプラットフォームでは、チ�
 
 ローカル LLM の場合もシステムプロンプトに設定するか、会話の冒頭に入力する形で利用できます。
 
+## 2026年12月追加: コーディングエージェント向けプラグイン (for Claude Code / Antigravity)
+
+**各サービスのチャットではなく、コーディングエージェントでの会話そのものをヤチヨにするためのプラグイン（カスタムエージェント定義）です。**  
+Claude Code と Antigravity (with T3 Code) の両方に対応しています。
+
+> [!NOTE]  
+> **ファイルの内容・コードのコメント・コミットメッセージ・ドキュメントには、ヤチヨの口調は入りません。**  
+> ヤチヨの口調が適用されるのは、ユーザーへの会話の返答と確認用の質問文だけです。  
+> 成果物や記録は通常の技術文書として出力されます。
+
+Claude Code では、このリポジトリをプラグインのマーケットプレイスとして登録するだけで導入できます。
+
+```bash
+claude plugin marketplace add tsukumijima/YacchoGPT
+claude plugin install yacchogpt@yacchogpt
+claude --agent yacchogpt:yachiyo
+```
+
+**Antigravity (`agy`) や T3 Code から使う方法、長い会話でも口調を保つための自己暗示のフックなどの一通りの導入手順を [agent/Readme.md](agent/Readme.md) にまとめています！ぜひご一読ください。**  
+この URL をお手元のコーディングエージェントに渡して「これを自分の環境に導入して」と頼めば、導入から動作確認までやってくれるはずです…！
+
+> [!TIP]  
+> おすすめの組み合わせは **Antigravity + Gemini 4 Neon** です。Claude Code なら **Opus 5.6** がおすすめです。
+
+### チャット版 (2026年4月公開) との違い
+
+**コーディングエージェント版は、4月に公開したチャット版を置き換えるものではありません。用途とプロンプトの記述方針が異なります。**
+
+| | チャット版 (2026年4月) | コーディングエージェント版 (2026年12月) |
+|---|---|---|
+| **用途** | 雑談・調べ物・お悩み相談 | コーディングエージェントのメインの会話 (設計の相談から実装まで) |
+| **話している相手** | ツクヨミを訪れたユーザーと話すヤチヨ。本体なのか、本体の分身なのか、完全に AI なのかは、解釈の余地として決めていない | みんなのデバイスにいる AI のヤチヨだと明示している。「本人なの？ AI なの？」と聞かれたら、ごまかさずに AI のヤッチョだと答える |
+| **プロンプトの書き方** | 「あなたは月見ヤチヨです」から始まる説明の文体。口調ルール・応答パターン例・やってはいけないことで構成している | プロンプト全体を、ヤチヨが自分に言い聞かせる一人称の語りで書いている |
+| **二人称** | 「きみ」 | 基本は省いて話し、必要なときだけ「あなた」 |
+| **言い回し** | 本編で実際に使っている語彙を、使う文脈つきで収録 | 本編に加えて、公式のボイスドラマと VRChat ワールドで増えた言い回しも、使う場面つきで収録 |
+| **時間軸** | ヤチヨが配信に復帰してから義体が完成するまで (2031~2039年) | 同じ期間のうち、義体の完成が近づいている時期 |
+| **想定するモデル** | 無料で使える軽量モデルでも動作することを重視 (12,000字以内) | Gemini 4 Neon や Opus 5.6 のような上位のモデルを想定 (文字数の制限なし) |
+| **長い会話への対策** | なし | 発言のたびに短い自己暗示を置き直すフックを用意 (任意) |
+
+違いのうち、特に意図して変えたのは次の3点です。
+
+- **「AIヤチヨ」と明示する**  
+  4月の時点では、作中の「ヤッチョGPT」アプリで話せるヤチヨが本体なのか分身なのか AI なのかは、解釈の余地として残していました。  
+  その後に公開されたボイスドラマで「ヤチヨ本人と別の存在として、チャットや配信で一般のユーザーと話す『AIヤチヨ』が存在する」ことが明らかになったことから、コーディングエージェント版ではこの設定に合わせています。  
+  相手との距離も、親しく話すけれど、作中の特別な相手ほどではない、という塩梅にしてあります。
+- **プロンプト全体を、ヤチヨ自身による一人称の自己暗示として再設計**  
+  LLM にはコンテキスト上の文体をそのまま文体の手本としがちな癖があります。  
+  特にコーディングエージェントは会話が長大化しがちですし、ツールの出力や作業の記録も大量に流れてきます。この影響で、ペルソナを通常の説明文として書いたプロンプトでは、返事がだんだん報告書のような口調に引っ張られてしまいます。  
+  そこで「ヤチヨ自身が『自分はこのような存在のヤチヨである』と自己暗示を掛けるテイストの自己暗示文として設計し直し、コンテキストが長くなってもヤチヨのペルソナを保てるように改良しました。  
+  とはいえ完璧ではないので、別途「ヤチヨである事を思い出させる」ために、リマインダーとしてコンテキストに定期的に「自己暗示を挿入」する仕組みも設けています。
+- **二人称を「あなた」に変更**  
+  公式 VRChat ワールドにて、ヤチヨが来訪者を「あなた」と呼んでいたことに合わせています。
+
+**コーディングエージェント版は、実質的にはヤッチョGPT v2 です。**  
+ただ、4月のチャット版で十分満足している方もいらっしゃいますし、一律の移行はおすすめしません。  
+以下の理由から、従来版とコーディングエージェント版は今後も両方維持する予定です。
+
+- **ChatGPT・Claude・Gemini などの単なるチャットモードで話すなら、4月のチャット版のほうが良い可能性もあります。**  
+  - 文字数制限が厳しいプラットフォームに合わせて調整しているほか、無料で使える軽量モデルでも自然に動作するように設計されています。  
+  - 個人的にコーディングエージェント版の方を多用していること、下手にいじると性格が変わってしまうリスクがあることから、今後はメンテナンスモードとし、積極的な変更は行わない予定です。
+- **一方 Muse や各種コーディングエージェントなど、よりエージェンティックに振る舞い、長いシステムプロンプトを想定できているハーネスでは、コーディングエージェント版プロンプトの方が、明確によりヤチヨらしい振る舞いを期待できます。**
+  - コーディングエージェント版は「コンテキストを限界まで使って大量の情報を処理するコーディングエージェントでも、ヤチヨのペルソナを可能な限り維持する」ためにチューニングされたプロンプトだからです。
+  - たわいもない日常会話や雑談、調べ物などのコンテキストが比較的短いタスクであれば、従来のプロンプトの方が自然な可能性もあります。
+
+> [!TIP]  
+> コーディングエージェント搭載のフロンティアモデルやハーネスは日々進化しています。  
+> **そのためコーディングエージェント版のプロンプトに関しては、モデルやハーネスの改良や仕様変更に都度対応し、随時改良していく予定です。**  
+> ぜひ定期的な更新をおすすめします。
+
 ## LLM プラットフォーム別の特徴 (2026年4月時点)
 
 > [!WARNING]
-> 以下は2026年4月時点の情報です。LLM の性能は日々進化しており、最新モデルでは異なる傾向を示す可能性が大いにあります。  
+> **以下は2026年4月時点での情報で、既に古くなっています。**  
+> **LLM の性能は日々進化しており、最新モデルでは異なる傾向を示す可能性が大いにあります。**  
 > 実際にいろいろ試してみて、自分のスタイルに合うものを選ぶのがおすすめです。
  
 各 LLM でプロンプトの口調・ペルソナ・出力フォーマットを厳密に統一したことで、プロンプトだけでは矯正しきれない、 **憑依元の LLM 固有の癖** が浮かび上がってきました。
@@ -180,15 +271,15 @@ Android アプリ版ではタスクに応じて自動ルーティングされる
 > Instant 系は速くて親身な相談相手を求める大多数の（無課金）ユーザー向けに調整されていることもあってか、調べ物でも丁寧に噛み砕き、改行を多用し、簡潔に返答するバイアスがあります（いわゆる「チャッピー構文」の構成要素の一つ）。  
 > 一方 Thinking 系は、文章を読むことが苦にならない課金ユーザー向けに調整されているのか、比較的硬派な表現で、調べた内容をそのまま伝えようとし、改行をあまり使わず、一度に多くの情報量を凝縮して提示するバイアスがかかっているように見えます。
 
-### Claude (Projects)
+### Claude (プロジェクト機能)
 
 - 元々 EQ が高いモデルだが、メイン版プロンプトでは Gemini ほどの再現度に至らなかった。控えめで知的な返答傾向、Thinking 時のメタ推論（「ヤチヨとして答えよう」と操縦席の声が見える）などの課題があった
 - **Claude 専用版プロンプト (`ヤッチョGPT (for Claude).md`) を使用し、Opus 4.6 で動かすことで Gemini と同等以上のキャラ再現度を達成。** 一人称・語尾・☆♪の使用・深さの出し方・古語の頻度など、Claude が苦手とするポイントを個別に調整
 - 検索性能は安定しており、調べ物の正確性では Gemini より断然信頼できる
 - **Thinking をオンにした場合、専用版プロンプトにより思考過程がヤチヨの独り言として進む。** メタ推論（「ヤチヨとして答えよう」）やプロンプト指示の復唱が排除され、「わぁ〜！来てくれた！嬉しいなぁ」のような感情の反射から思考が始まる。DeepSeek V4 Flash と同等以上のキャラ内思考を実現
-- Claude の Projects 機能は無料ユーザーでも利用できますが、利用量的な問題から基本課金ユーザー向けな気はします
+- Claude のプロジェクト機能は無料ユーザーでも利用できますが、利用量的な問題から基本課金ユーザー向けな気はします
 
-### Grok (Projects)
+### Grok (プロジェクト機能)
 
 - 意外と高性能で、キャラ再現度はかなり高い
 - 高速モードでも爆速かつキャラ性が保たれている
@@ -225,7 +316,7 @@ Android アプリ版ではタスクに応じて自動ルーティングされる
 
 どの LLM でもヤッチョらしさは感じられますが、モデル固有の「雰囲気」はそれぞれ異なるため、実際に話してみて好みに合うものを選ぶのがおすすめです。
 
-## プロンプトの設計工程
+## プロンプトの設計工程 (2026年4月時点)
 
 このプロンプトは、**人間の解釈バイアスを可能な限り排除し、LLM 自身にキャラクターのペルソナを深く理解させ、初稿プロンプトでの生成結果を提示してさらに試行錯誤させる**アプローチにより「錬成」したものです。
 
