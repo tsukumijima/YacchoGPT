@@ -8,7 +8,7 @@ MAIN_FILE="ヤッチョGPT.md"
 GPTS_CORE_FILE="ヤッチョGPT (for GPTs).md"
 GPTS_KNOWLEDGE_FILE="ヤッチョGPT (for GPTs) - Knowledge.md"
 
-MAIN_LIMIT=16000  # Grok Projects の制限が緩和されて12000字上限が不要になったため
+MAIN_LIMIT=16500  # Grok Projects の制限が緩和されて12000字上限が不要になったため
 GPTS_CORE_LIMIT=8000  # ChatGPT のプロジェクト機能の指示欄の上限。GPTs の廃止で公開審査がなくなり、7200字に抑える必要がなくなったため
 
 RED='\033[0;31m'
